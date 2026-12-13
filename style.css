@@ -1,0 +1,167 @@
+/* Fondasi dan tata letak halaman */
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #121d2e;
+  --panel-soft: #17253a;
+  --line: #293a52;
+  --text: #edf4ff;
+  --muted: #94a6bf;
+  --blue: #5b9cff;
+  --cyan: #35d3e8;
+  --green: #39d9a2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: calc(15px + env(safe-area-inset-top)) 12px
+    calc(20px + env(safe-area-inset-bottom));
+}
+
+header {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Pratinjau kamera dan lapisan deteksi */
+.stage {
+  --r: 1.3333;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: min(100%, calc(68vh * var(--r)));
+  aspect-ratio: var(--r);
+  margin: auto;
+  background: #000000;
+  border: 1px solid var(--line);
+  border-radius: 0px;
+}
+
+video,
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+video.mirror {
+  transform: scaleX(-1);
+}
+
+#placeholder {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+[hidden] {
+  display: none;
+}
+
+/* Tombol kontrol kamera */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+
+button {
+  min-height: 48px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 0px;
+  background: #1a2941;
+  color: var(--text);
+  font: 600 14px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button.primary {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Statistik deteksi dan catatan */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.stats div {
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0px;
+  text-align: center;
+}
+
+dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+dd {
+  margin: 4px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+dd.gender {
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Penyesuaian layar kecil */
+@media (max-width: 600px) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #switchBtn {
+    grid-column: 1 / -1;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}

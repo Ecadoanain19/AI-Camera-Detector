@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <title>AI System Detector</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Real-Time System Detector</h1>
+      <p id="status" role="status">Kamera Mati</p>
+    </header>
+
+    <div class="stage" id="stage">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <p id="placeholder">Tekan "Hidupkan Kamera" Untuk Mulai.</p>
+    </div>
+
+    <div class="controls">
+      <button class="primary" id="startBtn">Hidupkan Kamera</button>
+      <button id="stopBtn" disabled>Matikan Kamera</button>
+      <button id="switchBtn" disabled>Ganti Kamera</button>
+    </div>
+
+    <dl class="stats">
+      <div><dt>Wajah</dt><dd id="faceCount">-</dd></div>
+      <div><dt>Gender</dt><dd class="gender" id="genderCount">-</dd></div>
+      <div><dt>Tangan</dt><dd id="handCount">-</dd></div>
+      <div><dt>Jari terangkat</dt><dd id="fingerCount">-</dd></div>
+    </dl>
+
+    <p class="note">By Ersyad Fazrul</p>
+    <p class="note">@copyright 2026</p>
+  </main>
+</body>
+</html>
